@@ -37,11 +37,17 @@ venv.bak/
 .DS_Store
 
 # Application specific
+node_modules/
+frontend/static/build/
 uploads/
 data/
 chroma_db/
+backend/dataset/.trash/
 *.db
 *.sqlite
+*.sqlite3
+*.sqlite3-*
+.env.*
 
 # Logs
 *.log

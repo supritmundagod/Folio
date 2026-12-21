@@ -1,0 +1,11 @@
+**
+!backend/
+!backend/*.py
+!backend/requirements.txt
+!frontend/
+!frontend/**
+frontend/static/build/
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.mjs

@@ -1,0 +1,1 @@
+document.documentElement.dataset.theme = localStorage.getItem(document.documentElement.dataset.account && document.documentElement.dataset.account!=='owner'?'member.'+document.documentElement.dataset.account+'.theme':'theme') || 'light';

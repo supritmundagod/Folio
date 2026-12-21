@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Folio · {{ 'Set up your library' if setup else 'Sign in' }}</title>
+  <link rel="icon" href="/static/folio.svg">
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/account.css">
+  <script defer src="/static/art.js"></script>
+  <script defer src="/static/signin.js"></script>
+</head>
+<body class="access-page">
+  <main class="access-layout">
+    <section class="frontispiece" aria-label="Folio">
+      <div class="brand"><img width="35" height="35" src="/static/folio.svg" alt="">Folio</div>
+      <div class="access-art" aria-hidden="true"></div>
+      <div class="access-caption">
+        <h2>Your personal <em>library.</em></h2>
+        <p>Search your PDFs, follow citations back to the page and keep your notes together.</p>
+      </div>
+    </section>
+    <section class="access-form">
+      <form id="signin" data-mode="{{ 'setup' if setup else 'login' }}" method="post">
+        <div class="access-label">{{ 'Library owner' if setup else 'Private workspace' }}</div>
+        <h1>{{ 'Set up Folio' if setup else 'Welcome back' }}<span>.</span></h1>
+        <p id="access-intro">{{ 'Create the owner account. You can invite other people after setup.' if setup else 'Sign in to open your library.' }}</p>
+        <label for="username">Username</label>
+        <input name="username" id="username" autocomplete="username" maxlength="40" required autofocus {% if managed %}placeholder="admin or your username"{% endif %}>
+        <div id="invitation" hidden>
+          <label for="invite-code">Invitation code</label>
+          <input id="invite-code" autocomplete="one-time-code" maxlength="100">
+        </div>
+        <label for="password" id="password-label">Password</label>
+        <div class="password-box">
+          <input type="password" name="password" id="password" required maxlength="{{ 256 if setup else 1024 }}"
+            autocomplete="{{ 'new-password' if setup else 'current-password' }}" {% if setup %}minlength="15" aria-describedby="hint"{% endif %}>
+          <button type="button" id="show-password" aria-pressed="false">Show</button>
+        </div>
+        <div id="confirm-fields" {% if not setup %}hidden{% endif %}>
+        <small id="hint">Use at least 15 characters. A phrase is easier to remember.</small>
+        <label for="confirm">Confirm password</label>
+        <input type="password" id="confirm" {% if setup %}required{% endif %} maxlength="256" autocomplete="new-password">
+        </div>
+        <p id="access-error" role="alert"></p>
+        <button class="primary" type="submit">{{ 'Create account' if setup else 'Sign in' }}</button>
+        {% if not setup %}<button type="button" id="use-invite">Use invitation</button>{% endif %}
+        <small class="access-note">{{ 'Keep your password in a safe place. There is no email reset.' if setup else 'Use a separate browser profile on shared computers. Sign out when you finish.' }}</small>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

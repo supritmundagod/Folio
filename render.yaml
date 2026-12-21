@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: folio-research
+    runtime: docker
+    plan: pro
+    numInstances: 1
+    autoDeployTrigger: "off"
+    healthCheckPath: /readyz
+    disk:
+      name: folio-state
+      mountPath: /srv/state
+      sizeGB: 10
+    envVars:
+      - key: RAG_PASSWORD
+        sync: false
+      - key: RAG_SECRET_KEY
+        generateValue: true
+      - key: RAG_HTTPS
+        value: "1"
+      - key: PORT
+        value: "5000"
+      - key: RAG_ACCOUNT_DB
+        value: /srv/state/owner.sqlite3
+      - key: RAG_CONVERSATIONS_DB
+        value: /srv/state/research.sqlite3
+      - key: RAG_INDEX
+        value: /srv/state/index
+      - key: RAG_DATASET
+        value: /srv/state/library
+      - key: ANONYMIZED_TELEMETRY
+        value: "False"
+      - key: OLLAMA_MODEL
+        value: ""

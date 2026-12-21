@@ -1,0 +1,45 @@
+services:
+  folio:
+    build: .
+    image: folio:hosted
+    restart: unless-stopped
+    environment:
+      FOLIO_HOST: ${FOLIO_HOST:?Set the canonical hostname without scheme or port}
+      RAG_PASSWORD: ${RAG_PASSWORD:?Set a strong admin password}
+      RAG_SECRET_KEY: ${RAG_SECRET_KEY:?Set a stable session secret}
+      RAG_HTTPS: "1"
+      RAG_DATASET: /srv/state/library
+      RAG_INDEX: /srv/state/index
+      RAG_ACCOUNT_DB: /srv/state/owner.sqlite3
+      RAG_CONVERSATIONS_DB: /srv/state/research.sqlite3
+      FOLIO_BILLING: ${FOLIO_BILLING:-off}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_PRICE_ID: ${STRIPE_PRICE_ID:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    volumes:
+      - state:/srv/state
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/readyz',timeout=5)"]
+      interval: 30s
+      start_period: 120s
+      timeout: 10s
+      retries: 3
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      folio:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    command: ["caddy","reverse-proxy","--from","${FOLIO_HOST}","--to","folio:5000"]
+    volumes:
+      - certificates:/data
+      - gateway_config:/config
+volumes:
+  state:
+  certificates:
+  gateway_config:

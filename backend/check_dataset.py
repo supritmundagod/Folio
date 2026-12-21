@@ -110,8 +110,7 @@ def check_pdf_file(file_path, filename):
 def main():
     """Main diagnostic function"""
     backend_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.dirname(backend_dir)
-    dataset_dir = os.path.join(backend_dir, "dataset")
+    dataset_dir = os.getenv("RAG_DATASET", os.path.join(backend_dir, "dataset"))
     
     if not os.path.exists(dataset_dir):
         print(f"[ERROR] Dataset directory not found: {dataset_dir}")
